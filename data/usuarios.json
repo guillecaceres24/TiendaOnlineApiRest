@@ -1,0 +1,10 @@
+[
+    {
+        "usuario": "usuario1",
+        "contrasena": "12345"
+    },
+    {
+        "usuario": "admin",
+        "contrasena": "12345"
+    }
+]

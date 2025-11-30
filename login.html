@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Tienda Online</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/auth.js" defer></script> 
+    
+<style>
+    body {
+        background-image: url('img/fondo.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-color: rgba(27, 94, 32, 0.4);
+        background-blend-mode: overlay;
+    }
+
+    .form-card {
+        background-color: transparent !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 20 !important;
+    }
+
+    .form-card h2 {
+        color: white;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    }
+
+    .form-card img {
+        width: 100%;
+        height: 200px;
+        padding-bottom: 10;
+        object-fit: cover;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .form-group label {
+        color: white !important;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    }
+</style>
+</head>
+<body>
+    <div class="form-card">
+        <img src="img/logof.png">
+        <h2>Acceso a la Tienda</h2>
+        
+        <div id="message" class="message error" style="display: none;"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Usuario:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Acceder</button>
+        </form>
+    </div>
+</body>
+</html>

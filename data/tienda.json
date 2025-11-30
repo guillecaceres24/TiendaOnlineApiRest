@@ -1,0 +1,43 @@
+{
+    "categorias": [
+        {
+            "id_categoria": 1,
+            "nombre": "Electrónica",
+            "descripcion": "Dispositivos modernos y gadgets."
+        },
+        {
+            "id_categoria": 2,
+            "nombre": "Hogar y Jardín",
+            "descripcion": "Artículos para mejorar tu espacio."
+        }
+    ],
+    "productos": [
+        {
+            "id": 101,
+            "nombre": "Bombilla LED Inteligente",
+            "precio": 29.99,
+            "destacado": true,
+            "id_categoria": 1,
+            "imagen": "https://m.media-amazon.com/images/I/611CfL3-Z4L.jpg",
+            "descripcion": "Bombilla LED inteligente de bajo consumo (8W), fabricada con materiales reciclables."
+        },
+        {
+            "id": 102,
+            "nombre": "Cargador Solar Portátil SunCharge",
+            "precio": 39.90,
+            "destacado": true,
+            "id_categoria": 1,
+            "imagen": "https://salvatorestore.com/cdn/shop/files/main-image-2_fa212d80-454c-4e90-9335-37133404a23e_2048x.jpg?v=1712062357",
+            "descripcion": "Cargador solar portátil de 10W fabricado con materiales reciclados. Ideal para cargar smartphones y pequeños dispositivos usando energía 100% renovable."
+        },
+        {
+            "id": 201,
+            "nombre": "Purificador de Aire EcoAir Bamboo",
+            "precio": 89.99,
+            "destacado": true,
+            "id_categoria": 2,
+            "imagen": "https://ortorex.es/wp-content/uploads/2020/10/main.jpg",
+            "descripcion": "Purificador de aire ecológico fabricado con carcasa de bambú sostenible y filtros reutilizables. Reduce partículas, polvo y olores sin emitir ozono. Funciona con bajo consumo energético y modo silencioso para uso nocturno."
+        }
+    ]
+}

@@ -1,0 +1,285 @@
+/*
+    Colores principales en tonos verdes:
+    --verde-principal: Un verde oscuro para texto y acentos importantes.
+    --verde-claro: Un verde suave para fondos y hover.
+    --verde-acento: Un verde brillante para botones o elementos interactivos.
+*/
+
+:root {
+    --verde-principal: #5b815d; /* Verde oscuro elegante */
+    --verde-claro: #e8f5e9; /* Verde muy claro, casi blanco */
+    --verde-acento: #374d37; /* Verde medio para botones y enlaces */
+    --gris-fondo: #b9d6b0;
+    --texto-oscuro: #443a2c;
+    --sombra-suave: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: var(--gris-fondo);
+    color: var(--texto-oscuro);
+    transition: background-color 0.3s ease;
+}
+
+/* --- Título y Navegación --- */
+header {
+    background-color: var(--verde-principal);
+    color: white;
+    padding: 1.5rem 5%;
+    box-shadow: var(--sombra-suave);
+}
+
+.logo a {
+    color: white;
+    text-decoration: none;
+    font-size: 2.8rem;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    padding-bottom: 5px;
+}
+
+nav a:hover {
+    color: var(--verde-claro);
+    border-bottom: 2px solid var(--verde-claro);
+}
+
+
+/* --- Contenedor Principal --- */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 5%;
+}
+
+/* --- Componentes de Formulario (Login) --- */
+.form-card {
+    background-color: rgb(178, 212, 162);
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    max-width: 400px;
+    margin: 4rem auto;
+    text-align: center;
+}
+
+.form-card h2 {
+    color: var(--verde-principal);
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--verde-principal);
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: var(--verde-acento);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+    outline: none;
+}
+
+/* --- Botón General --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--verde-acento);
+    color: white;
+    box-shadow: var(--sombra-suave);
+}
+
+.btn-primary:hover {
+    background-color: var(--verde-principal);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Mensajes --- */
+.message {
+    padding: 1rem;
+    margin-top: 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.message.error {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+}
+.message.success {
+    background-color: var(--verde-claro);
+    color: var(--verde-principal);
+    border: 1px solid #a5d6a7;
+}
+
+
+
+/* Contenedor Grid (Usado en Dashboard, Categorías, y Vistos Recientemente) */
+.dashboard-grid, .product-list-grid {
+    display: grid;
+    /* Ajusta automáticamente a 3 o 4 columnas en pantallas grandes */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Estilo de la Tarjeta de Producto (Dashboard y Vistos) */
+.product-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden; /* IMPORTANTE: Asegura que la imagen recortada no se salga */
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px; /* ALTO FIJO: Determina la altura del contenedor de la imagen */
+    object-fit: cover; /* CLAVE: Asegura que la imagen cubra el área sin estirarse, recortando si es necesario */
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.03); 
+}
+
+.product-card .product-info {
+    padding: 1.5rem;
+}
+
+.product-card .product-info h3 {
+    color: var(--verde-principal);
+    margin-bottom: 0.5rem;
+    font-size: 1.4rem;
+}
+
+.product-card .product-info p {
+    font-weight: bold;
+    color: var(--verde-acento);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+
+
+/* Estilo de la Tarjeta de Producto (Categorías) */
+.product-card-small {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.product-card-small:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+.product-card-small img {
+    width: 100%;
+    height: 180px; /* ALTO FIJO: Ligeramente más pequeña que la del dashboard */
+    object-fit: cover; /* CLAVE: Ajuste sin deformación */
+    display: block;
+}
+
+.product-card-small .product-info {
+    padding: 1rem;
+}
+
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--verde-claro);
+}
+
+/* Contenedor de la Imagen en el Carrito */
+.cart-item div[style*="width: 50px"] {
+    width: 50px;
+    height: 50px; /* Alto y ancho fijo para la miniatura */
+    overflow: hidden; /* Oculta cualquier parte de la imagen que se salga */
+    flex-shrink: 0;
+}
+
+.cart-item img {
+    width: 100%;
+    height: 100%; /* Ocupa el 100% del contenedor de 50x50px */
+    object-fit: cover; /* Ajusta y recorta en el área de 50x50px */
+    border-radius: 4px;
+}
+
+/* --- Responsive (Mobile first) --- */
+@media (max-width: 768px) {
+    header {
+        padding: 1rem 5%;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        margin-top: 1rem;
+    }
+
+    .form-card {
+        padding: 2rem;
+        margin: 2rem auto;
+    }
+}

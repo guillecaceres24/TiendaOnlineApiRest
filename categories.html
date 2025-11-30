@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías - Tienda Online</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/auth.js"></script> 
+    <script src="js/store.js"></script> 
+    <script src="js/ui.js" defer></script> 
+    
+   <style>
+    /* Estilos específicos para la vista de categorías y listado de productos */
+    .category-header {
+        background-color: var(--verde-claro);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .category-header h1 {
+        color: var(--verde-principal);
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Reutilizamos el estilo de grid del dashboard */
+    .product-list-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    
+    .product-card-small {
+        background-color: white;
+        border-radius: 12px;
+        overflow: hidden; /* IMPORTANTE */
+        box-shadow: var(--sombra-suave);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-align: center;
+    }
+    
+    .product-card-small:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 🖼️ SOLUCIÓN DEFINITIVA DE IMAGEN: Aplicamos las reglas de forma directa y prioritaria */
+    .product-card-small img {
+        width: 100%;
+        height: 180px !important; /* Fuerza la altura fija */
+        min-height: 180px !important; /* Asegura que no se reduzca más allá de este punto */
+        object-fit: cover !important; /* Fuerza el recorte sin estirar */
+        display: block;
+    }
+
+    .product-card-small .product-info {
+        padding: 1rem;
+    }
+</style>
+</head>
+<body>
+    <header>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="logo"><a href="dashboard.html">Tienda Ecológica 💚</a></div>
+            <nav>
+                <ul>
+                    <li><a href="dashboard.html">Inicio</a></li>
+                    <li><a href="categories.html">Categorías</a></li>
+                    <li><a href="cart.html">🛒 Carrito (<span id="cart-count">0</span>)</a></li>
+                    <li><button onclick="logout()" class="btn btn-primary" style="background: none; border: 1px solid white;">Cerrar Sesión</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div id="category-info-container" class="category-header" style="display:none;">
+            </div>
+        
+        <div id="all-categories-list">
+            <h1 style="color: var(--verde-principal); margin-bottom: 1.5rem;">Todas las Categorías</h1>
+            <div id="categories-grid" class="product-list-grid">
+                </div>
+        </div>
+
+        <div id="products-by-category-container" style="display: none;">
+            <h2 style="color: var(--texto-oscuro); margin-bottom: 1.5rem;">Productos en <span id="category-name-title"></span></h2>
+            <div id="category-products-grid" class="product-list-grid">
+                </div>
+        </div>
+        
+    </div>
+</body>
+</html>
